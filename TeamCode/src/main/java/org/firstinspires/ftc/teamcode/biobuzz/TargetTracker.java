@@ -4,33 +4,35 @@ import static java.lang.Math.*;
 import java.util.ArrayDeque;
 import static org.firstinspires.ftc.teamcode.biobuzz.RobotConfig.*;
 
-final class TargetTracker {
+public final class TargetTracker {
     static final double INVALID=Double.NaN;
-    static class Pose {
-        final double x,y,h;
+    public static class Pose {
+        public final double x;
+        public final double y;
+        public final double h;
         final long t;
-        Pose(double x,double y,double h,long t){this.x=x;this.y=y;this.h=h;this.t=t;}
+        public Pose(double x, double y, double h, long t){this.x=x;this.y=y;this.h=h;this.t=t;}
         Pose offset(double f,double l){
             return new Pose(x+f*cos(h)-l*sin(h),y+f*sin(h)+l*cos(h),h,t);
         }
     }
     final ArrayDeque<Pose> history=new ArrayDeque<>();
     // Store the rotating frame at the pivot, not the chassis origin.
-    static Pose rotating(Pose body,double angleDeg){
+    public static Pose rotating(Pose body, double angleDeg){
         Pose pivot=body.offset(PIVOT_F,PIVOT_L);
         return new Pose(pivot.x,pivot.y,body.h+toRadians(angleDeg),body.t);
     }
-    double visualError=INVALID;
+    public double visualError=INVALID;
     int centeredFrames;
-    Pose goal;
+    public Pose goal;
     String cell="";
     int count;
-    void clear(){goal=null;cell="";count=0;centeredFrames=0;visualError=INVALID;}
-    void record(Pose p){
+    public void clear(){goal=null;cell="";count=0;centeredFrames=0;visualError=INVALID;}
+    public void record(Pose p){
         history.addLast(p);
         while(p.t-history.peekFirst().t>500000000L)history.removeFirst();
     }
-    Pose at(long t){
+    public Pose at(long t){
         Pose a=null;
         for(Pose b:history){
             if(b.t==t)return b;
@@ -45,7 +47,7 @@ final class TargetTracker {
         return null;
     }
     // Convert camera XYZ into horizontal field coordinates at frame capture.
-    void observe(Pose p,String name,double right,double forward,double up){
+    public void observe(Pose p, String name, double right, double forward, double up){
         double tilt=toRadians(PITCH);
         double f=forward*cos(tilt)-up*sin(tilt);
         Pose cam=p.offset(CAM_F,CAM_L);
@@ -63,15 +65,15 @@ final class TargetTracker {
         visualError=toDegrees(IEEEremainder(atan2(q.y-p.y,q.x-p.x)-p.h,2*PI));
         centeredFrames=abs(visualError)<=LOCK_DEG ? centeredFrames+1 : 0;
     }
-    boolean valid(long now,long age){
+    public boolean valid(long now, long age){
         return count>=3 && goal!=null && now>=goal.t && now-goal.t<=age;
     }
-    static double nearest(double angle,double last,double low,double high){
+    public static double nearest(double angle, double last, double low, double high){
         double kMin=ceil((low-angle)/360), kMax=floor((high-angle)/360);
         if(kMin>kMax)return INVALID;
         return angle+360*max(kMin,min(kMax,rint((last-angle)/360)));
     }
-    static double rpm(double[][] table,double d,double cap){
+    public static double rpm(double[][] table, double d, double cap){
         if(table.length<2 || !Double.isFinite(d) || !Double.isFinite(cap))return INVALID;
         double prev=-1;
         for(double[] row:table){

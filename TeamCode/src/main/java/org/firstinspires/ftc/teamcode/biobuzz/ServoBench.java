@@ -15,7 +15,9 @@ public class ServoBench extends LinearOpMode {
         Servo servo=hardwareMap.get(Servo.class,SERVO);
         boolean centered=false;
         while(opModeIsActive()){
-            if(!centered && gamepad2.y && gamepad2.left_bumper){
+            if(!centered && gamepad2.y){
+                telemetry.addLine("Button pressed");
+                telemetry.update();
                 servo.setPosition(0.5);
                 centered=true;
             }

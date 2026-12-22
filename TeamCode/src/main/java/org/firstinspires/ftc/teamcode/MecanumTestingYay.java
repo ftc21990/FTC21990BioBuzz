@@ -1,3 +1,4 @@
+/*
 package org.firstinspires.ftc.teamcode;
 
 import com.pedropathing.follower.Follower;
@@ -8,6 +9,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 
+*/
 /**
  * Test OpMode: the turret aims at a field point using Pedro Pathing's pose.
  * Push the robot around by hand and the turret should keep pointing at the target.
@@ -23,7 +25,8 @@ import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
  *
  * Pedro cannot detect where the robot starts. You tell it with setStartingPose(), and the
  * robot must be physically placed at that pose (same spot, same facing) before pressing INIT.
- */
+ *//*
+
 @TeleOp(name = "BioBuzz Turret Test", group = "Turret")
 public class BioBuzzTurretTest extends LinearOpMode {
 
@@ -153,4 +156,4 @@ public class BioBuzzTurretTest extends LinearOpMode {
             telemetry.update();
         }
     }
-}
+}*/
